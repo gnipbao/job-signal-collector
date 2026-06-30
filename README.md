@@ -87,6 +87,18 @@ npm run verify
 ~/.codex/skills/job-signal-collector.backup.YYYYMMDDHHMMSS
 ```
 
+## 网络问题
+
+如果公司代理或本机 DNS 导致 `raw.githubusercontent.com` 出现 `curl: (60)` 证书主机名错误，不要使用 `curl -k` 跳过 TLS 校验。改用 Git clone：
+
+```bash
+git -c http.version=HTTP/1.1 clone https://github.com/gnipbao/job-signal-collector.git
+cd job-signal-collector
+bash install.sh
+```
+
+如果普通 Git push/clone 出现 `HTTP2 framing layer`，同样使用单次命令参数 `-c http.version=HTTP/1.1`，无需修改全局 Git 配置。
+
 ## 卸载
 
 ```bash
