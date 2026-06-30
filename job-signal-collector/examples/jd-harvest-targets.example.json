@@ -1,0 +1,83 @@
+{
+  "limit": 10,
+  "workDir": ".firecrawl/harvest",
+  "requestDelayMs": 6500,
+  "allowDirectHttp": false,
+  "compatibilityOutputs": false,
+  "targets": [
+    {
+      "id": "greenhouse-anthropic",
+      "type": "greenhouse",
+      "board": "anthropic",
+      "company": "Anthropic",
+      "validation_status": "confirmed",
+      "guard_status": "pass",
+      "collector_allowed": true
+    },
+    {
+      "id": "lever-fieldnation",
+      "type": "lever",
+      "slug": "fieldnation",
+      "company": "Field Nation",
+      "validation_status": "confirmed",
+      "guard_status": "pass",
+      "collector_allowed": true
+    },
+    {
+      "id": "workday-nvidia",
+      "type": "workday",
+      "tenant": "nvidia",
+      "site": "NVIDIAExternalCareerSite",
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "company": "NVIDIA",
+      "validation_status": "confirmed",
+      "guard_status": "pass",
+      "collector_allowed": true
+    },
+    {
+      "id": "liepin-ai-search",
+      "type": "search_scrape",
+      "platform": "猎聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:m.liepin.com/job AI 任职要求 薪资",
+      "includeUrlRegex": "liepin\\.com/job/\\d+\\.shtml",
+      "searchLimit": 20,
+      "maxExpansion": 20
+    },
+    {
+      "id": "boss-public-detail-sample",
+      "type": "url_scrape",
+      "platform": "BOSS直聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "urls": [
+        "https://m.zhipin.com/job_detail/890523e17d2d63a903V709u_FVZQ.html"
+      ],
+      "includeUrlRegex": "zhipin\\.com/job_detail/",
+      "maxScrapeUrls": 5
+    },
+    {
+      "id": "51job-company-expand-sample",
+      "type": "url_expand_scrape",
+      "platform": "前程无忧",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "url": "https://jobs.51job.com/all/coB2gBYgdmATkGZVc9UzA.html",
+      "includeUrlRegex": "51job\\.com/",
+      "maxExpansion": 20
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job Signal Collector"
+  short_description: "Collect public job sources with traceable evidence"
+  default_prompt: "Use $job-signal-collector to collect and normalize public job-source records with evidence lineage."

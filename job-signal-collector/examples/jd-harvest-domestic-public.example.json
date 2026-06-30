@@ -1,0 +1,73 @@
+{
+  "limit": 10,
+  "workDir": ".firecrawl/harvest-domestic",
+  "requestDelayMs": 6500,
+  "allowDirectHttp": false,
+  "compatibilityOutputs": false,
+  "targets": [
+    {
+      "id": "liepin-ai-public-search",
+      "type": "search_scrape",
+      "platform": "猎聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:m.liepin.com/job AI 任职要求 薪资",
+      "includeUrlRegex": "liepin\\.com/job/\\d+\\.shtml",
+      "searchLimit": 20,
+      "maxScrapeUrls": 12,
+      "maxExpansion": 12
+    },
+    {
+      "id": "boss-ai-public-search",
+      "type": "search_scrape",
+      "platform": "BOSS直聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:m.zhipin.com/job_detail AI 招聘 经验 学历",
+      "includeUrlRegex": "zhipin\\.com/job_detail/",
+      "searchLimit": 20,
+      "maxScrapeUrls": 12,
+      "maxExpansion": 12
+    },
+    {
+      "id": "51job-ai-public-search",
+      "type": "search_scrape",
+      "platform": "前程无忧",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:jobs.51job.com AI 任职要求 薪资",
+      "includeUrlRegex": "jobs\\.51job\\.com/[^/]+/\\d+\\.html",
+      "searchLimit": 20,
+      "maxScrapeUrls": 12,
+      "maxExpansion": 12
+    },
+    {
+      "id": "zhaopin-ai-public-search",
+      "type": "search_scrape",
+      "platform": "智联招聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:zhaopin.com AI 岗位职责 任职要求 招聘",
+      "includeUrlRegex": "zhaopin\\.com/",
+      "searchLimit": 10,
+      "maxScrapeUrls": 8,
+      "maxExpansion": 8
+    }
+  ]
+}

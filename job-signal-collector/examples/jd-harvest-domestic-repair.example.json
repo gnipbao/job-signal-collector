@@ -1,0 +1,43 @@
+{
+  "limit": 10,
+  "workDir": ".firecrawl/harvest-domestic-repair",
+  "requestDelayMs": 6500,
+  "allowDirectHttp": false,
+  "compatibilityOutputs": false,
+  "targets": [
+    {
+      "id": "51job-ai-public-search-repair",
+      "type": "search_scrape",
+      "platform": "前程无忧",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:jobs.51job.com AI 人工智能 职位描述 任职要求",
+      "includeUrlRegex": "jobs\\.51job\\.com/[^/]+/\\d+\\.html",
+      "searchLimit": 40,
+      "maxScrapeUrls": 30,
+      "maxExpansion": 10
+    },
+    {
+      "id": "zhaopin-ai-public-snippet-repair",
+      "type": "search_scrape",
+      "platform": "智联招聘",
+      "source_type": "domestic_comprehensive",
+      "source_priority": "candidate",
+      "validation_status": "needs_review",
+      "guard_status": "review_required",
+      "collector_allowed": "diagnostic_only",
+      "risk_level": "high",
+      "query": "site:zhaopin.com/zhaopin AI 工程师 招聘信息",
+      "includeUrlRegex": "zhaopin\\.com/zhaopin/",
+      "searchLimit": 6,
+      "maxScrapeUrls": 3,
+      "maxExpansion": 0,
+      "listSnippetLimit": 10,
+      "noExpansion": true
+    }
+  ]
+}

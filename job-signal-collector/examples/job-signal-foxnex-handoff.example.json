@@ -1,0 +1,62 @@
+{
+  "runType": "source_collection",
+  "collectionDimension": "company",
+  "schemaVersion": "job_signal_v1.0",
+  "compatibilityOutputs": false,
+  "evidenceSchemaVersion": "evidence_record_v0.1",
+  "downstreamHandoff": [
+    "evidence_validation",
+    "signal_card_builder"
+  ],
+  "humanReviewRequired": false,
+  "limit": 3,
+  "workDir": ".firecrawl/job-signal-foxnex-handoff",
+  "sourceProfiles": [
+    {
+      "source_id": "anthropic_greenhouse",
+      "company_id": "anthropic",
+      "company_name": "Anthropic",
+      "sector": "ai_infrastructure",
+      "subsector": null,
+      "type": "greenhouse",
+      "source_type": "greenhouse",
+      "ats_type": "Greenhouse",
+      "ats_platform": "greenhouse",
+      "source_priority": "primary",
+      "validation_status": "confirmed",
+      "guard_status": "pass",
+      "collector_allowed": true,
+      "collection_strategy": "api",
+      "parser_strategy": "greenhouse_api",
+      "evidence_allowed": "list_and_detail_public",
+      "risk_level": "low",
+      "status": "active",
+      "source_url": "https://job-boards.greenhouse.io/anthropic",
+      "board": "anthropic",
+      "notes": "Stable public ATS source for FOXNEX handoff validation"
+    },
+    {
+      "source_id": "fieldnation_lever",
+      "company_id": "fieldnation",
+      "company_name": "Field Nation",
+      "sector": "workforce_marketplace",
+      "subsector": null,
+      "type": "lever",
+      "source_type": "lever",
+      "ats_type": "Lever",
+      "ats_platform": "lever",
+      "source_priority": "primary",
+      "validation_status": "confirmed",
+      "guard_status": "pass",
+      "collector_allowed": true,
+      "collection_strategy": "api",
+      "parser_strategy": "lever_api",
+      "evidence_allowed": "list_and_detail_public",
+      "risk_level": "low",
+      "status": "active",
+      "source_url": "https://jobs.lever.co/fieldnation",
+      "slug": "fieldnation",
+      "notes": "Stable public ATS source for FOXNEX handoff validation"
+    }
+  ]
+}

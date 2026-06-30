@@ -1,0 +1,15 @@
+{
+  "name": "job-signal-collector-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Installer and validation commands for the Job Signal Collector Codex skill.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check job-signal-collector/scripts/jd_harvest.js && node --check job-signal-collector/scripts/summarize_firecrawl_crawl.js",
+    "test": "node job-signal-collector/scripts/test_jd_harvest_policy.js",
+    "verify": "bash verify.sh ./job-signal-collector"
+  }
+}
+

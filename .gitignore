@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+.firecrawl/
+outputs/
+*.records.jsonl
+*.records.csv
+*.evidence-records.jsonl
+*.run-log.json
+*.run-manifest.json
+*.report.md
+*.job-signal-cards.jsonl
+*.job-diff.json
+

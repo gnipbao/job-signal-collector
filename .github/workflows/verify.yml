@@ -1,0 +1,25 @@
+name: Verify Skill
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify repository skill
+        run: npm run verify
+      - name: Verify installer
+        env:
+          CODEX_HOME: ${{ runner.temp }}/codex
+        run: |
+          bash install.sh
+          bash verify.sh
