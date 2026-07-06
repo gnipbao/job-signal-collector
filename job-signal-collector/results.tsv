@@ -1,2 +1,5 @@
 timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
 2026-07-06T10:50+08:00	baseline	job-signal-collector	-	79.7	baseline	-	runtime_warn=1; local_policy_tests=pass; admission_wording_conflict; dry_run=3/3	dry_run
+2026-07-06T11:05+08:00	d962654	job-signal-collector	79.7	80.3	keep	runtime-neutrality	runtime_warn=1->0; README documents generic install; local verify pass	dry_run
+2026-07-06T11:15+08:00	9a351bf	job-signal-collector	80.3	82.1	keep	workflow-clarity	execution contract + deterministic admission precedence; policy tests pass	dry_run
+2026-07-06T11:25+08:00	2928359	job-signal-collector	82.1	83.9	keep	failure-mode-encoding	three-stage fallback matrix; explicit stop/gap/checkpoint outputs; verify pass	dry_run
