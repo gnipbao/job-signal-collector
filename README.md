@@ -2,7 +2,7 @@
 
 [![Verify Skill](https://github.com/gnipbao/job-signal-collector/actions/workflows/verify.yml/badge.svg)](https://github.com/gnipbao/job-signal-collector/actions/workflows/verify.yml)
 
-面向 Codex 的公开职位信号 Source 层 Skill。它把公司招聘页、公开 ATS 和职位详情页转换成可追溯的标准化职位记录与 Evidence Lineage。
+面向所有 Agent Skills-compatible runtime 的公开职位信号 Source 层 Skill。它把公司招聘页、公开 ATS 和职位详情页转换成可追溯的标准化职位记录与 Evidence Lineage。
 
 它只负责：
 
@@ -10,13 +10,15 @@
 
 它不负责信号强弱判断、组织能力推断、报告生成、数据库写入或 staging 晋级。
 
-## 一行安装
+## 安装
+
+### Codex 快捷安装（runtime-specific）
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/gnipbao/job-signal-collector/main/install.sh | bash
 ```
 
-安装完成后重启 Codex，然后可以直接输入：
+该安装器默认写入 `${CODEX_HOME:-~/.codex}/skills/job-signal-collector`。安装完成后重新加载对应 runtime，然后可以直接输入：
 
 ```text
 使用 $job-signal-collector，从这些公司的官方招聘源采集公开职位，并输出 records、evidence 和 run manifest。
@@ -26,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/gnipbao/job-signal-collector/main/i
 
 1. 检查 Node.js、npm、npx。
 2. 在装有 Homebrew 的 macOS 上自动安装缺失的 Node.js。
-3. 下载并安装到 `${CODEX_HOME:-~/.codex}/skills/job-signal-collector`。
+3. 下载并安装到 Codex 的 `${CODEX_HOME:-~/.codex}/skills/job-signal-collector`。
 4. 运行语法检查和离线 Admission Gate 回归测试。
 5. 更新时先备份已有版本，再原子替换。
 
@@ -34,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/gnipbao/job-signal-collector/main/i
 
 | 依赖 | 要求 | 用途 | 安装策略 |
 |---|---|---|---|
-| Codex | 支持本地 Skills | 加载 `SKILL.md` | 用户环境提供 |
+| Agent runtime | 支持 Agent Skills / `SKILL.md` | 加载本 Skill | 用户环境提供 |
 | Node.js | 18 或更高 | 运行采集器；需要内置 `fetch` | 安装器检查；macOS + Homebrew 自动安装 |
 | npm / npx | 随 Node.js 提供 | 按需运行 Firecrawl CLI | 安装器检查 |
 | curl + tar | 仅一行安装需要 | 下载 GitHub 源码包 | macOS/Linux 通常预装 |
@@ -43,7 +45,21 @@ curl -fsSL https://raw.githubusercontent.com/gnipbao/job-signal-collector/main/i
 
 核心 `greenhouse`、`lever`、`workday` 公共 API 和 `direct_http` 路由没有第三方 npm 运行时依赖。Node.js 标准库即可运行。
 
-## 其他安装方式
+## 通用与其他安装方式
+
+### 任意 Agent Skills-compatible runtime
+
+将仓库中的 `job-signal-collector/` 目录复制到你的 runtime 所使用的 skills 目录，并确保最终结构为：
+
+```text
+<runtime-skills-dir>/job-signal-collector/SKILL.md
+```
+
+随后运行离线验证：
+
+```bash
+bash verify.sh "<runtime-skills-dir>/job-signal-collector"
+```
 
 ### Git clone
 
@@ -53,7 +69,7 @@ cd job-signal-collector
 bash install.sh
 ```
 
-### 自定义 Codex 目录
+### Codex 专用：自定义目录（runtime-specific）
 
 ```bash
 CODEX_HOME="$HOME/my-codex" bash install.sh
@@ -81,7 +97,7 @@ npm run verify
 
 ## 更新
 
-重新执行一行安装命令即可。旧版本会保存在：
+重新执行 Codex 快捷安装命令即可。旧版本会保存在：
 
 ```text
 ~/.codex/skills/job-signal-collector.backup.YYYYMMDDHHMMSS
@@ -107,7 +123,7 @@ bash uninstall.sh
 
 卸载脚本不会删除数据，而是把 Skill 移动到带时间戳的 `.removed.*` 目录。重启 Codex 后生效。
 
-## 在 Codex 中使用
+## 使用示例
 
 ### 公司维度
 
@@ -136,7 +152,7 @@ bash uninstall.sh
 Skill 的主采集器是：
 
 ```bash
-node ~/.codex/skills/job-signal-collector/scripts/jd_harvest.js \
+node "<runtime-skills-dir>/job-signal-collector/scripts/jd_harvest.js" \
   --config ./source-profiles.json \
   --out ./outputs/job-source-run.json \
   --limit 3
