@@ -56,6 +56,15 @@ Use position dimension when the user gives a role, keyword, city, function, or i
 
 ## Workflow
 
+Execution contract:
+
+| Item | Required value |
+|---|---|
+| Input | User goal, source profile or raw public URL, target record count, required JD fields, page budget, and output directory. |
+| Admission output | `allowed`, `diagnostic_only`, or `blocked`, recorded before any network/browser action. |
+| Collection output | Normalized records plus evidence records, run log, run manifest, and report. |
+| Stop output | Zero or partial records plus the exact error code, failed strategy, remaining gap, and safe next action. |
+
 1. Define the crawl target.
    - Capture the user goal, source URLs, max page budget, required JD fields, and whether the task is discovery-only or detail extraction.
    - If the page requires login, membership, captcha, or private group access, stop and ask for a public URL or user-exported data.
@@ -63,8 +72,12 @@ Use position dimension when the user gives a role, keyword, city, function, or i
 2. Validate the source profile.
    - Use `references/source-registry.md` to classify the source as confirmed, candidate, needs_review, blocked, or unknown.
    - Preserve source identity: company, sector, source URL, source type, ATS/platform, source priority, validation status, guard status, parser strategy, and evidence boundary.
-   - Candidate or unknown sources may run only small diagnostics. Blocked sources must not be forced.
-   - Apply the Source Admission Gate before any API, HTTP, Firecrawl, or browser call. Normal collection requires `validation_status=confirmed`, `guard_status=pass`, and `collector_allowed=true`. `diagnostic_only` forces `limit=1`; `false` or blocked states make no network request.
+   - Apply this Source Admission Gate before any API, HTTP, Firecrawl, or browser call, in the listed precedence:
+     1. If `collector_allowed=false`, `guard_status=blocked`, `validation_status=blocked_by_guard`, `source_priority=blocked`, or `status=inactive` -> **🛑 STOP** with `admission_status=blocked`; make zero network requests.
+     2. Else if `collector_allowed=diagnostic_only` -> set `admission_status=diagnostic_only` and force the effective limit to 1.
+     3. Else if `validation_status=confirmed`, `guard_status=pass`, and `collector_allowed=true` -> set `admission_status=allowed` and permit scoped collection.
+     4. Else -> **🛑 STOP** with `SOURCE_BLOCKED`; do not infer permission from `candidate`, `unknown`, or a public-looking URL.
+   - If admission fields are missing, create a provisional `unknown + not_checked + diagnostic_only` profile. Run at most one public diagnostic and never promote it automatically.
 
 3. Choose the acquisition strategy.
    - Use `references/acquisition-ladder.md` to pick the next allowed level.
