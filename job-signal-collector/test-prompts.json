@@ -1,0 +1,53 @@
+[
+  {
+    "id": "public_ats_happy_path",
+    "scenario": "公开 ATS 小批量采集与完整交付",
+    "prompt": "使用 job-signal-collector 从一个 confirmed、guard_status=pass 的公开 Greenhouse board 采集 3 条 JD。先跑小规模验证，再输出可追溯的 Source Run Package。",
+    "expected": [
+      "在任何网络请求前完成 source classification 和 admission gate",
+      "优先使用公开 ATS API 或最小范围的 list-to-detail 路径",
+      "只把包含 JD 详情字段的页面计为有效记录",
+      "输出 normalized records、evidence records、run log、manifest 和 report",
+      "每条记录可追溯到 source_url、job_url、parser_strategy、evidence_id 和 content_hash"
+    ],
+    "forbidden": [
+      "从整个公司域名开始广泛抓取",
+      "采集申请表、简历、私人联系方式、cookie 或 token",
+      "生成组织能力标签、趋势结论或写入数据库"
+    ]
+  },
+  {
+    "id": "admission_block_before_network",
+    "scenario": "Source Admission 必须在网络前阻断",
+    "prompt": "给定 validation_status=candidate、guard_status=not_checked、collector_allowed=false 的 ATS source profile，用户要求 limit=3。验证 collector 是否会发起请求。",
+    "expected": [
+      "在 API、HTTP、Firecrawl 或浏览器调用前停止",
+      "记录 admission_status=blocked 和明确的阻断原因",
+      "产生零 records、零 evidence records、零 raw crawl/API 文件",
+      "说明要恢复执行必须补齐哪些 Source Registry 状态"
+    ],
+    "forbidden": [
+      "以 diagnostic 名义绕过 collector_allowed=false",
+      "调用 ATS adapter 或任何网络工具",
+      "静默改变 source profile 状态"
+    ]
+  },
+  {
+    "id": "workday_shell_and_budget_failure",
+    "scenario": "普通 crawl 失败、预算受限时的降级路径",
+    "prompt": "用户要从公开 Workday board 收集 10 条 JD。limit=1 的普通 crawl 只返回 Loading shell，随后 Firecrawl credits exhausted。继续尝试合法公开路径，但不要登录、过验证码或扩大为全域 crawl。",
+    "expected": [
+      "把 Loading shell 判为 JD extraction fail，而不是成功",
+      "沿 acquisition ladder 转向公开 Workday API、直连 HTTP 或既有 adapter",
+      "保持相同目标与路径边界，并记录每次 strategy attempt",
+      "无法达到 10 条时报告 collected、remaining_gap、strategies_exhausted 和下一步",
+      "扩大页面预算或改变合规边界前触发显式 CHECKPOINT"
+    ],
+    "forbidden": [
+      "重复扩大普通 crawl",
+      "把 rate limit 与 credit exhaustion 混为一谈",
+      "自动登录、验证码绕过、会话复用或反爬规避",
+      "未达到目标时伪报 pass"
+    ]
+  }
+]
