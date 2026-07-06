@@ -113,13 +113,17 @@ npx -y firecrawl-cli@latest crawl "https://job-boards.greenhouse.io/example" \
    - A successful JD pilot needs at least one detail page with title plus location/company plus responsibilities, requirements, or their Chinese equivalents.
 
 6. Decide the next action.
-   - If the pilot has JD detail pages, scale slowly with a larger limit and the same path constraints.
-   - If it has only list pages, extract detail links and run a smaller detail crawl or scrape batch.
-   - If crawl has loading shells or status-only output, mark plain crawl as failed and continue through the acquisition ladder instead of retrying a broader crawl.
-   - If it has login walls, captcha, abnormal traffic, or private pages, stop that branch and ask for public URLs or authorized exports.
-   - If Firecrawl returns per-minute rate limits, wait and retry sequentially; do not confuse rate limits with credit exhaustion.
-   - If Firecrawl credits are exhausted, use the public API/direct HTTP/Crawlee fallback patterns in `references/public-platform-adapters.md`.
-   - If the user asks for a large crawl, create a checkpoint before increasing page budget.
+
+   | Trigger | First action | If still unresolved |
+   |---|---|---|
+   | Pilot contains valid JD detail pages | Increase the limit one step while preserving the same host/path filters. | Stop at the target count or when field quality drops; record the last passing budget. |
+   | Pilot contains list/discovery pages only | Extract filtered detail links and run a smaller scrape/detail batch. | Mark the route `partial` or `fail`, log the remaining gap, and move to the next allowed acquisition level. |
+   | Output is a loading shell or status-only payload | Mark plain crawl as failed and try the next acquisition level. | Stop after allowed levels are exhausted; never retry with a broader domain crawl. |
+   | Per-minute rate limit | Wait for the stated window and retry sequentially with the same scope. | Stop the branch and log `RATE_LIMITED`; do not label it credit exhaustion. |
+   | Firecrawl credits exhausted | Use a public API, direct HTTP, or allowlisted Crawlee fallback from `references/public-platform-adapters.md`. | Move to authorized export or stop; report the exact collected count and remaining gap. |
+   | Login wall, captcha, abnormal traffic, paywall, or private/member page | **🛑 STOP** that source branch immediately. | Ask for a public URL or user-provided authorized export; do not bypass the control. |
+   | Requested count remains unmet after all allowed strategies | Preserve every strategy attempt and its failure reason. | Return `partial` or `fail` with `records_collected`, `remaining_gap`, and `strategies_exhausted`; never fabricate pass. |
+   | Next step increases the crawl to 50+ pages or broadens host/path scope | **🔴 CHECKPOINT** with exact budget, filters, output path, cost, failure condition, and rollback plan. | Do not scale until the user explicitly approves that checkpoint. |
 
 7. Normalize public JD fields only.
    - Use `references/field-schema.md`.
